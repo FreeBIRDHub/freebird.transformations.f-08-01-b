@@ -1,0 +1,254 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_08.01.b,,GEN,FREEBIRD,R_F_08.01.b,R_F_08.01.b,Generating F_08.01.b - Breakdown of financial liabilities by product and by counterparty (b),"Update TableCube
+set
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V = TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN,
+ACCNTNG_HDG_INDCTR = ACCNTNG_HDG_INDCTR,
+ACCMLTD_CHNGS_FV_CR = ACCMLTD_CHNGS_FV_CR;",,2026-03-01,9999-12-31
+R_F_08.01.b_ALL,,GEN,FREEBIRD,R_F_08.01.b_ALL,R_F_08.01.b_ALL,Generating common rules for F_08.01.b - Breakdown of financial liabilities by product and by counterparty (b),"Select *
+where
+FNRP_RPRTNG_SCHM in (FNRP_RPRTNG_SCHM_1, FNRP_RPRTNG_SCHM_2, FNRP_RPRTNG_SCHM_3);",,2026-03-01,9999-12-31
+R_F_08.01.b_C0010,,GEN,FREEBIRD,R_F_08.01.b_C0010,R_F_08.01.b_C0010,Generating F_08.01.b - Carrying amount: Held for trading,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_23
+where
+CRRYNG_AMNT > 0
+and
+(ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_23
+or
+SHRT_PSTN_ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_23)
+and
+(ACCNTNG_HDG_INDCTR = ACCNTNG_HDG_INDCTR_2 
+or
+EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP = EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP_7); -- Source cube: EXCHNG_TRDBL_DRVTV_PSTN_RL_IL",,2026-03-01,9999-12-31
+R_F_08.01.b_C0020,,GEN,FREEBIRD,R_F_08.01.b_C0020,R_F_08.01.b_C0020,Generating F_08.01.b - Carrying amount: Designated at fair value through profit or loss,"Update DataPointCube
+(
+(
+set
+CRRYNG_AMNT = CRRYNG_AMNT
+where
+CRRYNG_AMNT > 0
+)
+or
+(
+set
+CRRYNG_AMNT = FV
+where
+FV > 0 -- Cube: CRDT_FCLTY_EIL
+)
+)
+and
+(
+set
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_25
+where
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_25
+or
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_92
+);",,2026-03-01,9999-12-31
+R_F_08.01.b_C0030,,GEN,FREEBIRD,R_F_08.01.b_C0030,R_F_08.01.b_C0030,Generating F_08.01.b - Carrying amount: Amortised cost,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_21
+where
+CRRYNG_AMNT > 0
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_21;",,2026-03-01,9999-12-31
+R_F_08.01.b_C0034,,GEN,FREEBIRD,R_F_08.01.b_C0034,R_F_08.01.b_C0034,Generating F_08.01.b - Carrying amount: Trading,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_33
+where
+CRRYNG_AMNT > 0
+and
+(ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_33
+or
+SHRT_PSTN_ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_33)
+and
+(ACCNTNG_HDG_INDCTR = ACCNTNG_HDG_INDCTR_2
+or
+EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP in (EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP_6, EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP_7);",,2026-03-01,9999-12-31
+R_F_08.01.b_C0035,,GEN,FREEBIRD,R_F_08.01.b_C0035,R_F_08.01.b_C0035,Generating F_08.01.b - Carrying amount: At a cost-based method,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_31
+where
+CRRYNG_AMNT > 0
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_31;",,2026-03-01,9999-12-31
+R_F_08.01.b_C0037,,GEN,FREEBIRD,R_F_08.01.b_C0037,R_F_08.01.b_C0037,Generating F_08.01.b - Carrying amount: Hedge accounting,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_HDG_INDCTR = ACCNTNG_HDG_INDCTR_1 
+where
+CRRYNG_AMNT > 0
+and
+(ACCNTNG_HDG_INDCTR = ACCNTNG_HDG_INDCTR_1 
+or
+EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP in  (EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP_41, EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP_42);",,2026-03-01,9999-12-31
+R_F_08.01.b_C0040,,GEN,FREEBIRD,R_F_08.01.b_C0040,R_F_08.01.b_C0040,Generating F_08.01.b - Accumulated changes in fair value due to credit risk,"Update DataPointCube
+set
+ACCMLTD_CHNGS_FV_CR = ACCMLTD_CHNGS_FV_CR
+where
+ACCMLTD_CHNGS_FV_CR <> 0;",,2026-03-01,9999-12-31
+R_F_08.01.b_R0450,,GEN,FREEBIRD,R_F_08.01.b_R0450,R_F_08.01.b_R0450,Generating F_08.01.b - Total financial liabilities,"Update DataPointCube
+set
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V = TYP_INSTRMNT_T11
+where
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V in (TYP_INSTRMNT_1114, TYP_INSTRMNT_1119, TYP_INSTRMNT_1121,  TYP_INSTRMNT_1122,  TYP_INSTRMNT_1123,  TYP_INSTRMNT_1124);
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_14, TYP_INSTRMNT_13, TYP_INSTRMNT_1011)
+and INSTRMNT_RL_TYP in = ABSTRCT_INSTRMNT_RL_TYP_55
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_92
+)
+or
+(
+CRDT_FCLTY_TYP in (TYP_CMMTMNT_20, TYP_CMMTMNT_21)
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_92
+);",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_DBT_SCRTY_ISSD__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_T11_DBT_SCRTY_ISSD slice in report F 08.01.b,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_T11_DBT_SCRTY_ISSD slice in report F 08.01.b,"	@lineage(dependencies={""DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.DBT_SCRTY_ISSD.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_DBT_SCRTY_ISSD__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_T11_DBT_SCRTY_ISSD slice in report F 08.01.b,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_T11_DBT_SCRTY_ISSD slice in report F 08.01.b,"	@lineage(dependencies={""DBT_SCRTY_ISSD.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.DBT_SCRTY_ISSD.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_DBT_SCRTY_ISSD__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_T11_DBT_SCRTY_ISSD slice in report F 08.01.b,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_T11_DBT_SCRTY_ISSD slice in report F 08.01.b,"	@lineage(dependencies={""DBT_SCRTY_ISSD.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.DBT_SCRTY_ISSD.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_DBT_SCRTY_ISSD__ACCMLTD_CHNGS_FV_CR,,GEN,FREEBIRD,Populate Accumulated changes in fair value due to credit risk (ACCMLTD_CHNGS_FV_CR) for the TYP_INSTRMNT_T11_DBT_SCRTY_ISSD slice in report F 08.01.b,ACCMLTD_CHNGS_FV_CR,Populate Accumulated changes in fair value due to credit risk (ACCMLTD_CHNGS_FV_CR) for the TYP_INSTRMNT_T11_DBT_SCRTY_ISSD slice in report F 08.01.b,"	@lineage(dependencies={""DBT_SCRTY_ISSD.ACCMLTD_CHNGS_FV_CR""})
+	def ACCMLTD_CHNGS_FV_CR(self):
+		return self.DBT_SCRTY_ISSD.ACCMLTD_CHNGS_FV_CR
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL slice in report F 08.01.b,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL slice in report F 08.01.b,"	@lineage(dependencies={""EXCHNG_TRDBL_DRVTV_PSTN_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.EXCHNG_TRDBL_DRVTV_PSTN_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL slice in report F 08.01.b,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL slice in report F 08.01.b,"	@lineage(dependencies={""EXCHNG_TRDBL_DRVTV_PSTN_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.EXCHNG_TRDBL_DRVTV_PSTN_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL slice in report F 08.01.b,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL slice in report F 08.01.b,"	@lineage(dependencies={""EXCHNG_TRDBL_DRVTV_PSTN_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.EXCHNG_TRDBL_DRVTV_PSTN_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL__ACCNTNG_HDG_INDCTR,,GEN,FREEBIRD,Populate Accounting hedge indicator (ACCNTNG_HDG_INDCTR) for the TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL slice in report F 08.01.b,ACCNTNG_HDG_INDCTR,Populate Accounting hedge indicator (ACCNTNG_HDG_INDCTR) for the TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL slice in report F 08.01.b,"	@lineage(dependencies={""EXCHNG_TRDBL_DRVTV_PSTN_RL.EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP""})
+	def ACCNTNG_HDG_INDCTR(self):
+		return {'41': '1', '42': '1'}.get(self.EXCHNG_TRDBL_DRVTV_PSTN_RL.EXCHNG_TRDBL_DRVTV_PSTN_RL_TYP)
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_INSTRMNT_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,"	@lineage(dependencies={""INSTRMNT_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_INSTRMNT_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_INSTRMNT_RL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,"	@lineage(dependencies={""INSTRMNT_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.INSTRMNT_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_INSTRMNT_RL__ACCMLTD_CHNGS_FV_CR,,GEN,FREEBIRD,Populate Accumulated changes in fair value due to credit risk (ACCMLTD_CHNGS_FV_CR) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,ACCMLTD_CHNGS_FV_CR,Populate Accumulated changes in fair value due to credit risk (ACCMLTD_CHNGS_FV_CR) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,"	@lineage(dependencies={""INSTRMNT_RL.ACCMLTD_CHNGS_FV_CR""})
+	def ACCMLTD_CHNGS_FV_CR(self):
+		return self.INSTRMNT_RL.ACCMLTD_CHNGS_FV_CR
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_INSTRMNT_RL__ACCNTNG_HDG_INDCTR,,GEN,FREEBIRD,Populate Accounting hedge indicator (ACCNTNG_HDG_INDCTR) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,ACCNTNG_HDG_INDCTR,Populate Accounting hedge indicator (ACCNTNG_HDG_INDCTR) for the TYP_INSTRMNT_T11_INSTRMNT_RL slice in report F 08.01.b,"	@lineage(dependencies={""OTC_DRVTV_HDG.ACCNTNG_HDG_INDCTR""})
+	def ACCNTNG_HDG_INDCTR(self):
+		return self.OTC_DRVTV_HDG.ACCNTNG_HDG_INDCTR
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN slice in report F 08.01.b,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN slice in report F 08.01.b,"	@lineage(dependencies={""LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN slice in report F 08.01.b,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN slice in report F 08.01.b,"	@lineage(dependencies={""LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN slice in report F 08.01.b,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN slice in report F 08.01.b,"	@lineage(dependencies={""LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.SHRT_PSTN_ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return {'23': '23', '33': '33'}.get(self.LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.SHRT_PSTN_ACCNTNG_CLSSFCTN)
+",,,
+BIRD_EX_VALUE__F_08.01.b_OL__TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN__ACCNTNG_HDG_INDCTR,,GEN,FREEBIRD,Populate Accounting hedge indicator (ACCNTNG_HDG_INDCTR) for the TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN slice in report F 08.01.b,ACCNTNG_HDG_INDCTR,Populate Accounting hedge indicator (ACCNTNG_HDG_INDCTR) for the TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN slice in report F 08.01.b,"	@lineage(dependencies={""OTC_DRVTV_HDG.ACCNTNG_HDG_INDCTR""})
+	def ACCNTNG_HDG_INDCTR(self):
+		return self.OTC_DRVTV_HDG.ACCNTNG_HDG_INDCTR
+",,,
+BIRD_EX_AGGREGATE__F_08.01.b_R0450_C0010_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0010 (F 08.01.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0010 (F 08.01.b)","	@lineage(dependencies={""TYP_INSTRMNT_T11_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_INSTRMNT_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_01_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.01.b_R0450_C0020_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0020 (F 08.01.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0020 (F 08.01.b)","	@lineage(dependencies={""TYP_INSTRMNT_T11_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_INSTRMNT_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_01_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.01.b_R0450_C0030_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0030 (F 08.01.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0030 (F 08.01.b)","	@lineage(dependencies={""TYP_INSTRMNT_T11_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_INSTRMNT_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_01_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.01.b_R0450_C0034_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0034 (F 08.01.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0034 (F 08.01.b)","	@lineage(dependencies={""TYP_INSTRMNT_T11_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_INSTRMNT_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_01_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.01.b_R0450_C0035_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0035 (F 08.01.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0035 (F 08.01.b)","	@lineage(dependencies={""TYP_INSTRMNT_T11_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_INSTRMNT_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_01_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.01.b_R0450_C0037_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0037 (F 08.01.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0450, column 0037 (F 08.01.b)","	@lineage(dependencies={""TYP_INSTRMNT_T11_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_EXCHNG_TRDBL_DRVTV_PSTN_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_INSTRMNT_RL.CRRYNG_AMNT"", ""TYP_INSTRMNT_T11_LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_01_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.01.b_R0450_C0040_OL__ACCMLTD_CHNGS_FV_CR,,GEN,FREEBIRD,"Aggregate Accumulated changes in fair value due to credit risk (ACCMLTD_CHNGS_FV_CR) for datapoint row 0450, column 0040 (F 08.01.b)",metric_value,"Aggregate Accumulated changes in fair value due to credit risk (ACCMLTD_CHNGS_FV_CR) for datapoint row 0450, column 0040 (F 08.01.b)","	@lineage(dependencies={""TYP_INSTRMNT_T11_DBT_SCRTY_ISSD.ACCMLTD_CHNGS_FV_CR"", ""TYP_INSTRMNT_T11_INSTRMNT_RL.ACCMLTD_CHNGS_FV_CR""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_01_b_OLs:
+			value = item.ACCMLTD_CHNGS_FV_CR()
+			if value is not None:
+				total += value
+		return total
+",,,
